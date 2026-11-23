@@ -1,0 +1,59 @@
+{% extends "training/base.html" %}
+{% load static %}
+{% block title %}{{ module.title }} · {{ course.title }}{% endblock %}
+{% block bodyattrs %} data-veil{% endblock %}
+{% block content %}
+<div class="stack">
+  <div>
+    <a href="{% url 'course' course.slug %}" class="small">← {{ course.title }}</a>
+    <div class="kicker" style="margin-top:12px">Video {{ module.order }} of {{ mods|length }}</div>
+    <h1 class="h1">{{ module.title }}</h1>
+    {% with cl=module.categories.all %}{% if cl %}<div class="syschips" style="margin-top:10px">{% for c in cl %}<a class="sys sys-{{ c.slug }}" href="{% url 'library' %}?system={{ c.slug }}">{{ c.name }}</a>{% endfor %}</div>{% endif %}{% endwith %}
+  </div>
+  <div class="player">
+    <nav class="side" aria-label="Videos in this training">
+      {% for m in mods %}
+      <a href="{% url 'module' course.slug m.order %}" class="{% if m.id == module.id %}cur{% endif %}"{% if m.id == module.id %} aria-current="page"{% endif %}>
+        <span class="dot{% if m.id in done_ids %} done{% elif m.id == module.id %} cur{% endif %}" style="width:24px;height:24px;font-size:11px">{% if m.id in done_ids %}✓{% else %}{{ forloop.counter }}{% endif %}</span>
+        <span style="flex:1;min-width:0">{{ m.title }}</span><span class="small muted">{% if m.minutes %}{{ m.minutes }}m{% endif %}</span>
+      </a>
+      {% endfor %}
+    </nav>
+    <div class="stack" style="gap:16px;min-width:0">
+      <div>
+        {% if src.video %}
+        <div class="vwrap" id="vwrap">
+          <video id="vid" controls preload="metadata" playsinline controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" disablepictureinpicture disableremoteplayback
+                 {% if src.poster %}poster="{{ src.poster }}"{% endif %}
+                 data-module="{{ module.id }}" data-max="{{ max_position|floatformat:'1u' }}" data-duration="{{ module.duration_seconds|floatformat:'1u' }}"
+                 data-done="{% if done %}1{% else %}0{% endif %}" data-api="{% url 'api_progress' %}">
+            <source src="{{ src.video }}"{% if module.video_file.name|default:module.video_path|slice:"-4:" == ".mp4" %} type="video/mp4"{% endif %}>
+            Your browser can't play this video.
+          </video>
+          <div class="wm" id="wm" aria-hidden="true"><b>{{ wm_name }}</b> · {{ wm_email }}<br>{{ wm_when }} · BillingFreedom® confidential</div>
+        </div>
+        <div class="vidbar" aria-live="polite">
+          <span id="vstatus">{% if done %}<span class="ok">✓ Watched</span> — you can rewatch any part.{% else %}Watch to the end to complete this video.{% endif %}</span>
+          <span class="row" style="gap:12px"><span id="vpos" class="num"></span><button type="button" class="linkbtn small" id="fsbtn">Full screen</button></span>
+        </div>
+        {% else %}
+        <p class="notice">This video hasn't been uploaded yet.</p>
+        {% endif %}
+      </div>
+      <div class="row" style="justify-content:space-between">
+        {% if prev %}<a class="btn ghost small" href="{% url 'module' course.slug prev.order %}">← Previous</a>{% else %}<span></span>{% endif %}
+        {% if next %}<a class="btn small" id="nextbtn" href="{% url 'module' course.slug next.order %}">Next: {{ next.title|truncatechars:38 }} →</a>
+        {% else %}<a class="btn small" id="nextbtn" href="{% url 'course' course.slug %}#quiz">{% if course.has_quiz %}Go to the quiz →{% else %}Back to the training →{% endif %}</a>{% endif %}
+      </div>
+      {% if module.summary or module.notes_html %}
+      <article class="card notes">
+        <h2 class="h2">Key points</h2>
+        {% if module.summary %}<p class="muted">{{ module.summary }}</p>{% endif %}
+        {{ module.notes_html|safe }}
+      </article>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'training/js/player.js' %}"></script>{% endblock %}

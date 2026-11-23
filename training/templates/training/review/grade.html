@@ -1,0 +1,48 @@
+{% extends "training/base.html" %}
+{% block title %}Grade · {{ scenario.title }}{% endblock %}
+{% block content %}
+<div class="stack" style="max-width:860px">
+  <div><a href="{% url 'review_trainee' t.id %}" class="small">← {{ t.profile.display_name }}</a>
+    <div class="kicker" style="margin-top:12px">Mock call audit · {{ t.profile.display_name }}</div>
+    <h1 class="h1">{{ scenario.title }}</h1></div>
+  {% if scenario.brief %}<div class="card"><b>Scenario (you play the caller)</b><p style="margin-top:8px">{{ scenario.brief|linebreaksbr }}</p></div>{% endif %}
+  <form method="post" class="rubric card">{% csrf_token %}
+    <p class="small muted" style="margin-bottom:12px">Score each item from 0 to its maximum. Pass mark is {{ pass_pct }}% of the total.</p>
+    {{ form.non_field_errors }}
+    {% for f in form %}{% if f.name != "comments" %}
+    <fieldset class="crit"><legend><b>{{ f.label }}</b></legend>
+      {% if f.help_text %}<span class="help">{{ f.help_text }}</span>{% endif %}
+      <div class="scale">{% for r in f %}<label>{{ r.tag }} {{ r.choice_label }}</label>{% endfor %}</div>
+      {{ f.errors }}
+    </fieldset>
+    {% endif %}{% endfor %}
+    {% include "training/inc/field.html" with f=form.comments %}
+    <div class="row" style="justify-content:space-between"><span class="small" id="total" aria-live="polite"></span><button class="btn" type="submit">Save score</button></div>
+  </form>
+  {% if history %}
+  <section class="stack" style="gap:10px"><h2 class="h2">Earlier scores</h2>
+    <div class="tw"><table class="t"><thead><tr><th>Date</th><th>Score</th><th>Result</th><th>Evaluator</th><th>Notes</th></tr></thead>
+      <tbody>{% for ev in history %}<tr><td class="num">{{ ev.created_at|date:"M j, Y · g:i A" }}</td><td class="num">{{ ev.total }}/{{ ev.max_total }} ({{ ev.percent }}%)</td><td>{% if ev.passed %}<span class="chip good">Passed</span>{% else %}<span class="chip bad">Not passed</span>{% endif %}</td><td>{{ ev.evaluator.profile.display_name|default:"—" }}</td><td class="small">{{ ev.comments|default:"—" }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script>
+(function () {
+  const form = document.querySelector(".rubric"), out = document.getElementById("total"), pass = {{ pass_pct }};
+  const groups = [...form.querySelectorAll("fieldset.crit")];
+  function upd() {
+    let sum = 0, max = 0, all = true;
+    groups.forEach(g => {
+      const radios = [...g.querySelectorAll("input[type=radio]")];
+      max += Math.max(...radios.map(r => +r.value));
+      const c = radios.find(r => r.checked);
+      if (c) sum += +c.value; else all = false;
+    });
+    const pct = max ? Math.round(100 * sum / max) : 0;
+    out.innerHTML = all ? `Total <b>${sum}/${max}</b> (${pct}%) — <b style="color:var(${pct >= pass ? "--good" : "--bad"})">${pct >= pass ? "pass" : "not a pass"}</b>` : `Running total ${sum}/${max}`;
+  }
+  form.addEventListener("change", upd); upd();
+})();
+</script>{% endblock %}

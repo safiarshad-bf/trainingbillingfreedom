@@ -1,0 +1,23 @@
+{% extends "training/base.html" %}
+{% block title %}Add employee{% endblock %}
+{% block content %}
+<div class="stack" style="max-width:760px">
+  <div><a href="{% url 'manage_dashboard' %}" class="small">← Dashboard</a><div class="kicker" style="margin-top:12px">Admin</div><h1 class="h1">Add an employee</h1>
+    <p class="muted" style="margin-top:6px">The portal creates a temporary password for you to give them. They choose their own password and fill in their details the first time they sign in. No email is sent.</p></div>
+  <form method="post" class="card">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="grid2" style="gap:0 16px">
+      {% include "training/inc/field.html" with f=form.email %}
+      {% include "training/inc/field.html" with f=form.full_name %}
+      {% include "training/inc/field.html" with f=form.team %}
+      {% include "training/inc/field.html" with f=form.supervisor %}
+    </div>
+    {% include "training/inc/field.html" with f=form.programs %}
+    <div style="max-width:240px">{% include "training/inc/field.html" with f=form.due_date %}</div>
+    {% include "training/inc/field.html" with f=form.is_evaluator %}
+    {% include "training/inc/field.html" with f=form.is_admin %}
+    <button class="btn" type="submit" style="margin-top:6px">Create login</button>
+  </form>
+</div>
+{% endblock %}

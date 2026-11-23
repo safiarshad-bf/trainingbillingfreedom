@@ -1,0 +1,83 @@
+{% extends "training/base.html" %}
+{% block title %}My training{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="spread">
+    <div>
+      <div class="kicker">My training</div>
+      <h1 class="h1">Hi {{ profile.full_name.split|first|default:user.email }}</h1>
+      <p class="muted" style="margin-top:6px">Work through your trainings in order. Videos must be watched through before each quiz unlocks.</p>
+    </div>
+    {% if profile.get_team_display %}<span class="chip brand">{{ profile.get_team_display }}</span>{% endif %}
+  </div>
+
+  {% if has_gate %}
+    {% if profile.cleared_at %}
+      <div class="banner"><div><h2>You're cleared for live production</h2><p>Cleared on {{ profile.cleared_at|date:"F j, Y" }}. Keep your HIPAA certificate current.</p></div></div>
+    {% elif ready %}
+      <div class="banner"><div><h2>Go-Live Certification complete</h2><p>Your admin will review and clear you for live production.</p></div></div>
+    {% endif %}
+  {% endif %}
+
+  {% if not programs %}
+    <div class="card"><h2 class="h2">No trainings assigned yet</h2><p class="muted" style="margin-top:6px">Your admin hasn't assigned a training to you. Check back soon, or ask them.</p></div>
+  {% endif %}
+
+  {% for p in programs %}
+  <section class="card program" aria-labelledby="prog{{ p.program.id }}">
+    <div class="program-head">
+      <div>
+        <div class="kicker">{{ p.program.label }}</div>
+        <h2 class="h2" id="prog{{ p.program.id }}" style="margin-top:4px">{{ p.program.title }}</h2>
+        {% if p.program.description %}<p class="muted small" style="margin-top:4px;max-width:70ch">{{ p.program.description }}</p>{% endif %}
+      </div>
+      <div style="text-align:right">
+        <div class="small">{% if p.total %}<b>{{ p.done }}</b> of {{ p.total }} complete{% else %}Courses coming soon{% endif %}{% if p.pa.due_date %} · due {{ p.pa.due_date|date:"M j" }}{% endif %}</div>
+        <div class="bar{% if p.pct == 100 %} good{% endif %}" style="margin-top:6px;margin-left:auto"><i style="width:{{ p.pct }}%"></i></div>
+      </div>
+    </div>
+    {% for sec in p.sections %}
+      {% if sec.title and sec.title != p.program.title %}<div class="section-label">{{ sec.title }}</div>{% endif %}
+      <div class="courses">
+      {% for it in sec.items %}
+        {% if it.course.is_published %}
+        <a class="ccard" href="{% url 'course' it.course.slug %}">
+          <h3>{{ it.course.title }}</h3>
+          {% if it.course.summary %}<p>{{ it.course.summary }}</p>{% endif %}
+          {% with cl=it.course.category_list %}{% if cl %}<div class="syschips">{% for c in cl %}<span class="sys sys-{{ c.slug }}">{{ c.name }}</span>{% endfor %}</div>{% endif %}{% endwith %}
+          <div class="meta">
+            <span class="chip {{ it.st.chip }}">{{ it.st.label }}</span>
+            {% if it.st.overdue %}<span class="chip bad">Overdue</span>{% elif it.st.best_quiz is not None %}<span class="small muted">Best {{ it.st.best_quiz }}%</span>{% endif %}
+          </div>
+          <div class="bar{% if it.st.percent == 100 %} good{% endif %}"><i style="width:{{ it.st.percent }}%"></i></div>
+        </a>
+        {% else %}
+        <div class="ccard soon">
+          <h3>{{ it.course.title }}</h3>
+          {% if it.course.summary %}<p>{{ it.course.summary }}</p>{% endif %}
+          <div class="meta"><span class="chip muted">Coming soon</span></div>
+        </div>
+        {% endif %}
+      {% endfor %}
+      </div>
+    {% endfor %}
+  </section>
+  {% endfor %}
+
+  {% if certs %}
+  <section class="card stack" style="gap:12px" aria-labelledby="certs">
+    <h2 class="h2" id="certs">My certificates</h2>
+    <div class="tw"><table class="t">
+      <thead><tr><th>Training</th><th>Score</th><th>Issued</th><th>Renewal</th><th>Certificate</th></tr></thead>
+      <tbody>
+      {% for c in certs %}
+      <tr><td>{{ c.course_title }}</td><td class="num">{{ c.score_text }}</td><td class="num">{{ c.issued_at|date:"M j, Y" }}</td>
+        <td class="num">{{ c.renewal_due|date:"M j, Y"|default:"—" }}</td>
+        <td><a href="{% url 'certificate' c.code 'pdf' %}?download=1">PDF</a> · <a href="{% url 'certificate' c.code 'png' %}?download=1">Image</a> <span class="muted small">{{ c.code }}</span></td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="csrf-token" content="{{ csrf_token }}">
+<title>{% block title %}{{ PORTAL_NAME }}{% endblock %} · BillingFreedom®</title>
+<link rel="icon" href="{% static 'training/img/favicon.png' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="{% static 'training/css/portal.css' %}">
+{% block head %}{% endblock %}
+</head>
+<body{% if protect %} class="protect" style="--wm-tile:url('{{ wm_tile }}')"{% endif %}{% block bodyattrs %}{% endblock %}>
+<header class="top">
+  <div class="wrap">
+    <a href="{% url 'home' %}"><img class="logo" src="{% static 'training/img/logo.svg' %}" alt="BillingFreedom"></a>
+    <span class="app">Academy</span>
+    {% if user.is_authenticated and not user.profile.must_change_password %}
+    {% with p=request.path %}
+    <nav class="nav">
+      <a href="{% url 'home' %}" class="{% if p == '/' or p|slice:':8' == '/course/' or p|slice:':9' == '/attempt/' %}on{% endif %}">My training</a>
+      <a href="{% url 'library' %}" class="{% if p == '/library/' %}on{% endif %}">Video library</a>
+      {% if is_evaluator %}<a href="{% url 'review' %}" class="{% if p|slice:':8' == '/review/' %}on{% endif %}">Sign-offs</a>{% endif %}
+      {% if user.is_staff %}
+        <a href="{% url 'manage_dashboard' %}" class="{% if p == '/manage/' or p|slice:':18' == '/manage/employees/' %}on{% endif %}">Dashboard</a>
+        <a href="{% url 'manage_assign' %}" class="{% if p == '/manage/assign/' %}on{% endif %}">Assign</a>
+        <a href="{% url 'manage_courses' %}" class="{% if p == '/manage/courses/' %}on{% endif %}">Courses</a>
+      {% endif %}
+    </nav>
+    {% endwith %}
+    <div class="me">
+      <a href="{% url 'profile' %}">{{ user.profile.display_name }}</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linkbtn" type="submit">Log out</button></form>
+    </div>
+    {% endif %}
+  </div>
+</header>
+<main class="wrap">
+  {% if messages %}<ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+{% if protect %}<div class="wmpage" aria-hidden="true"></div>
+<script src="{% static 'training/js/protect.js' %}"></script>{% endif %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

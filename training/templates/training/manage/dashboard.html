@@ -1,0 +1,68 @@
+{% extends "training/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="spread">
+    <div><div class="kicker">Admin</div><h1 class="h1">Academy dashboard</h1></div>
+    <div class="row">
+      <a class="btn" href="{% url 'manage_employee_new' %}">+ Add employee</a>
+      <a class="btn ghost" href="{% url 'manage_assign' %}">Assign programs</a>
+      <a class="btn ghost" href="{% url 'manage_export' %}">Export results (CSV)</a>
+    </div>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><b>{{ stats.employees }}</b><span>{% if show == "active" %}Active employees{% else %}Employees{% endif %}</span></div>
+    <div class="tile{% if stats.overdue %} warn{% endif %}"><b>{{ stats.overdue }}</b><span>With overdue training</span></div>
+    <div class="tile{% if stats.pending %} warn{% endif %}"><b>{{ stats.pending }}</b><span>Items waiting for sign-off</span></div>
+    <div class="tile"><b>{{ stats.ready }}</b><span>Ready to clear for go-live</span></div>
+    <div class="tile"><b>{{ stats.cleared }}</b><span>Cleared for production</span></div>
+  </div>
+
+  <form method="get" class="row card tight" role="search">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search name or email" aria-label="Search employees" style="flex:1;min-width:200px">
+    <select name="team" aria-label="Team" style="width:auto;min-width:200px">
+      <option value="">All teams</option>
+      {% for k, label in teams %}<option value="{{ k }}"{% if k == team %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    <select name="show" aria-label="Show" style="width:auto">
+      <option value="active"{% if show == "active" %} selected{% endif %}>Active only</option>
+      <option value="all"{% if show == "all" %} selected{% endif %}>Include deactivated</option>
+    </select>
+    <button class="btn small" type="submit">Filter</button>
+  </form>
+
+  {% if rows %}
+  <div class="tw">
+    <table class="t matrix">
+      <thead><tr>
+        <th scope="col">Employee</th>
+        {% for p in programs %}<th scope="col">{{ p.title }}</th>{% endfor %}
+        <th scope="col">HIPAA</th><th scope="col">Go-live</th>
+      </tr></thead>
+      <tbody>
+      {% for r in rows %}
+      <tr>
+        <td><a href="{% url 'manage_employee' r.u.id %}"><b>{{ r.u.profile.display_name }}</b></a>{% if not r.u.is_active %} <span class="chip muted">Deactivated</span>{% endif %}
+          <br><span class="small muted">{{ r.u.email }}</span>
+          {% if r.u.profile.team %}<br><span class="small muted">{{ r.u.profile.get_team_display }}</span>{% endif %}
+          {% if r.overdue %}<br><span class="chip bad" style="margin-top:4px">{{ r.overdue }} overdue</span>{% endif %}
+          {% if r.u.profile.must_change_password %}<br><span class="small muted">Hasn't signed in yet</span>{% endif %}</td>
+        {% for c in r.cells %}
+        <td>{% if c.assigned and not c.total %}<span class="chip muted">Coming soon</span>{% if c.due %}<br><span class="small muted">Due {{ c.due|date:"M j" }}</span>{% endif %}
+        {% elif c.assigned %}
+          <div class="cell"><span class="small num"><b>{{ c.done }}</b>/{{ c.total }} courses</span><div class="bar{% if c.pct == 100 %} good{% endif %}"><i style="width:{{ c.pct }}%"></i></div>{% if c.due %}<span class="small muted">Due {{ c.due|date:"M j" }}</span>{% endif %}</div>
+        {% else %}<span class="muted small">—</span>{% endif %}</td>
+        {% endfor %}
+        <td>{% if r.hipaa %}<span class="chip {{ r.hipaa.chip }}">{{ r.hipaa.label }}</span>{% if r.hipaa.best_quiz is not None %}<br><span class="small num muted">Best {{ r.hipaa.best_quiz }}%</span>{% endif %}{% else %}<span class="muted small">—</span>{% endif %}</td>
+        <td>{% if r.cleared %}<span class="chip good">Cleared</span><br><span class="small muted">{{ r.cleared|date:"M j, Y" }}</span>{% elif r.ready %}<span class="chip warn">Ready to clear</span>{% else %}<span class="muted small">Not yet</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="card"><h2 class="h2">No employees{% if q or team %} match{% endif %}</h2><p class="muted" style="margin-top:6px">{% if q or team %}Clear the filters to see everyone.{% else %}Add your first employee to give them a login.{% endif %}</p></div>
+  {% endif %}
+</div>
+{% endblock %}

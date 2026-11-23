@@ -1,0 +1,126 @@
+{% extends "training/base.html" %}
+{% block title %}{{ prof.display_name }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="spread">
+    <div><a href="{% url 'manage_dashboard' %}" class="small">← Dashboard</a>
+      <div class="kicker" style="margin-top:12px">{{ prof.get_team_display|default:"Employee" }}</div>
+      <h1 class="h1">{{ prof.display_name }}</h1>
+      <div class="row" style="margin-top:8px">
+        <span class="small muted">{{ t.email }}</span>
+        {% if not t.is_active %}<span class="chip muted">Deactivated</span>{% endif %}
+        {% if prof.cleared_at %}<span class="chip good">Cleared for production</span>{% elif ready %}<span class="chip warn">Ready to clear</span>{% endif %}
+        {% if t.is_staff %}<span class="chip brand">Admin</span>{% endif %}
+        {% if prof.is_evaluator %}<span class="chip info">Evaluator</span>{% endif %}
+        {% if prof.must_change_password %}<span class="chip muted">Hasn't signed in yet</span>{% endif %}
+      </div>
+    </div>
+    <div class="row">
+      <form method="post" action="{% url 'manage_employee_action' t.id %}">{% csrf_token %}<input type="hidden" name="action" value="reset_password"><button class="btn ghost small" type="submit">Reset password</button></form>
+      {% if t.id != user.id %}
+      <form method="post" action="{% url 'manage_employee_action' t.id %}">{% csrf_token %}
+        {% if t.is_active %}<input type="hidden" name="action" value="deactivate"><button class="btn ghost small" type="submit">Deactivate</button>
+        {% else %}<input type="hidden" name="action" value="activate"><button class="btn small" type="submit">Reactivate</button>{% endif %}
+      </form>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="grid2" style="align-items:start">
+    <section class="card stack" style="gap:10px" aria-labelledby="h-prof">
+      <h2 class="h2" id="h-prof">Profile</h2>
+      <table class="t"><tbody>
+        <tr><th scope="row">Full name</th><td>{{ prof.full_name|default:"—" }}</td></tr>
+        <tr><th scope="row">Phone</th><td>{{ prof.phone|default:"—" }}</td></tr>
+        <tr><th scope="row">Address</th><td>{% if prof.address %}{{ prof.address }}, {{ prof.city }}, {{ prof.country }}{% else %}—{% endif %}</td></tr>
+        <tr><th scope="row">Personal email</th><td>{{ prof.personal_email|default:"—" }}</td></tr>
+        <tr><th scope="row">Evaluator</th><td>{% if prof.supervisor %}{{ prof.supervisor.profile.display_name }}{% else %}—{% endif %}</td></tr>
+        <tr><th scope="row">Profile completed</th><td>{{ prof.profile_completed_at|date:"M j, Y"|default:"Not yet" }}</td></tr>
+        <tr><th scope="row">Confidentiality agreement</th><td>{% if prof.agreement_accepted_at %}Signed {{ prof.agreement_accepted_at|date:"M j, Y · g:i A" }}{% if prof.agreement_signed_name %} as “{{ prof.agreement_signed_name }}”{% endif %}{% if prof.agreement_ip %} <span class="small muted">from {{ prof.agreement_ip }}</span>{% endif %}{% elif t.is_staff %}Not needed (admin){% else %}Not yet{% endif %}</td></tr>
+        <tr><th scope="row">Last sign-in</th><td>{{ t.last_login|date:"M j, Y · g:i A"|default:"Never" }}</td></tr>
+      </tbody></table>
+    </section>
+
+    <section class="card stack" style="gap:12px" aria-labelledby="h-gate">
+      <h2 class="h2" id="h-gate">Go-Live Certification</h2>
+      {% if gate %}
+      <ul class="gate" style="list-style:none;padding:0;margin:0;display:grid;gap:8px">
+        {% for course, enr, st in gate %}<li><span>{{ course.title }}</span><span class="chip {{ st.chip }}">{{ st.label }}{% if st.state != "complete" and st.percent %} · {{ st.percent }}%{% endif %}</span></li>{% endfor %}
+      </ul>
+      {% else %}<p class="muted small">No Go-Live Certification program is set up.</p>{% endif %}
+      {% if prof.cleared_at %}
+        <p class="small">Cleared {{ prof.cleared_at|date:"F j, Y" }}{% if prof.cleared_by %} by {{ prof.cleared_by.profile.display_name }}{% endif %}.</p>
+        <form method="post" action="{% url 'manage_employee_action' t.id %}">{% csrf_token %}<input type="hidden" name="action" value="unclear"><button class="btn ghost small" type="submit">Undo clearance</button></form>
+      {% else %}
+        <form method="post" action="{% url 'manage_employee_action' t.id %}" class="row">{% csrf_token %}<input type="hidden" name="action" value="clear">
+          {% if not ready %}<label class="checkrow small"><input type="checkbox" name="override" value="1" required> Clear anyway (not every item is complete)</label>{% endif %}
+          <button class="btn small{% if not ready %} ghost{% endif %}" type="submit">Clear for live production</button>
+        </form>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="card stack" style="gap:12px" aria-labelledby="h-prog">
+    <h2 class="h2" id="h-prog">Programs</h2>
+    {% if pas %}
+    <ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px">
+      {% for pa in pas %}<li class="row" style="justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:10px 14px">
+        <span><b>{{ pa.program.title }}</b> <span class="small muted">· assigned {{ pa.assigned_at|date:"M j, Y" }}{% if pa.due_date %} · due {{ pa.due_date|date:"M j, Y" }}{% endif %}</span>{% if not pa.is_active %} <span class="chip muted">Removed</span>{% endif %}</span>
+        {% if pa.is_active %}<form method="post" action="{% url 'manage_employee_action' t.id %}">{% csrf_token %}<input type="hidden" name="action" value="unassign"><input type="hidden" name="pa" value="{{ pa.id }}"><button class="linkbtn small" type="submit">Remove</button></form>{% endif %}
+      </li>{% endfor %}
+    </ul>
+    {% else %}<p class="muted small">No programs assigned.</p>{% endif %}
+    <form method="post" action="{% url 'manage_employee_action' t.id %}" class="row">{% csrf_token %}<input type="hidden" name="action" value="assign">
+      <select name="program" aria-label="Program" style="width:auto;min-width:240px">{% for p in programs %}<option value="{{ p.id }}">{{ p }}</option>{% endfor %}</select>
+      <input type="date" name="due_date" aria-label="Due date" style="width:auto">
+      <button class="btn small" type="submit">Assign</button>
+    </form>
+  </section>
+
+  <section class="stack" style="gap:12px" aria-labelledby="h-courses">
+    <h2 class="h2" id="h-courses">Training results</h2>
+    {% if enrs %}
+    <div class="tw"><table class="t">
+      <thead><tr><th>Training</th><th>Status</th><th>Due</th><th>Completed</th><th>Quiz attempts</th><th>Mock calls</th><th></th></tr></thead>
+      <tbody>{% for x in enrs %}
+        <tr>
+          <td><b>{{ x.e.course.title }}</b>{% if not x.e.course.is_published %}<br><span class="small muted">Coming soon</span>{% endif %}</td>
+          <td><span class="chip {{ x.st.chip }}">{{ x.st.label }}</span>{% if x.st.overdue %} <span class="chip bad">Overdue</span>{% endif %}<br><span class="small muted num">{{ x.st.percent }}%</span></td>
+          <td class="num">{{ x.e.due_date|date:"M j, Y"|default:"—" }}</td>
+          <td class="num">{{ x.e.completed_at|date:"M j, Y"|default:"—" }}</td>
+          <td class="num">{% for a in x.attempts %}<a href="{% url 'attempt_result' a.id %}">#{{ a.number }} {{ a.percent }}%{% if a.passed %} ✓{% endif %}</a>{% if not forloop.last %}<br>{% endif %}{% empty %}—{% endfor %}</td>
+          <td class="num">{% for ev in x.evals %}<span title="{{ ev.created_at|date:'M j, Y' }}">{{ ev.scenario.title|truncatechars:26 }}: {{ ev.percent }}%{% if ev.passed %} ✓{% endif %}</span>{% if not forloop.last %}<br>{% endif %}{% empty %}—{% endfor %}</td>
+          <td>{% if x.e.completed_at %}<form method="post" action="{% url 'manage_employee_action' t.id %}">{% csrf_token %}<input type="hidden" name="action" value="retrain"><input type="hidden" name="enrollment" value="{{ x.e.id }}"><button class="linkbtn small" type="submit" title="Reopen this training (history is kept)">Retrain</button></form>{% endif %}</td>
+        </tr>
+      {% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="muted">No trainings yet.</p>{% endif %}
+    {% if user.is_staff %}<p class="small"><a href="{% url 'review_trainee' t.id %}">Open sign-offs for {{ prof.display_name }} →</a></p>{% endif %}
+  </section>
+
+  {% if certs %}
+  <section class="stack" style="gap:12px" aria-labelledby="h-certs">
+    <h2 class="h2" id="h-certs">Certificates</h2>
+    <div class="tw"><table class="t">
+      <thead><tr><th>Training</th><th>Score</th><th>Issued</th><th>Renewal due</th><th>ID</th><th></th></tr></thead>
+      <tbody>{% for c in certs %}<tr><td>{{ c.course_title }}</td><td class="num">{{ c.score_text }}</td><td class="num">{{ c.issued_at|date:"M j, Y · g:i A" }}</td><td class="num">{{ c.renewal_due|date:"M j, Y"|default:"—" }}</td><td class="num small">{{ c.code }}</td>
+        <td><a href="{% url 'certificate' c.code 'pdf' %}?download=1">PDF</a></td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  {% endif %}
+
+  <section class="card" aria-labelledby="h-edit" style="max-width:760px">
+    <h2 class="h2" id="h-edit" style="margin-bottom:14px">Edit employee</h2>
+    <form method="post">{% csrf_token %}<input type="hidden" name="form" value="edit">
+      <div class="grid2" style="gap:0 16px">
+        {% include "training/inc/field.html" with f=edit.full_name %}
+        {% include "training/inc/field.html" with f=edit.team %}
+        {% include "training/inc/field.html" with f=edit.supervisor %}
+      </div>
+      {% include "training/inc/field.html" with f=edit.is_evaluator %}
+      {% include "training/inc/field.html" with f=edit.admin_notes %}
+      <button class="btn" type="submit">Save changes</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

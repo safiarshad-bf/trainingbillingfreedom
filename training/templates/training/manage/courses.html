@@ -1,0 +1,30 @@
+{% extends "training/base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="spread">
+    <div><div class="kicker">Admin</div><h1 class="h1">Programs & courses</h1>
+      <p class="muted" style="margin-top:6px">Edit videos, questions, tasks and rubrics in the content admin.</p></div>
+    <a class="btn ghost" href="/django-admin/training/course/">Open content admin</a>
+  </div>
+  {% for p in programs %}
+  <section class="stack" style="gap:10px" aria-labelledby="pg{{ p.p.id }}">
+    <div><div class="kicker">{{ p.p.label }}</div><h2 class="h2" id="pg{{ p.p.id }}" style="margin-top:4px">{{ p.p.title }}</h2></div>
+    <div class="tw"><table class="t">
+      <thead><tr><th>Course</th><th>Status</th><th>Videos</th><th>Questions</th><th>Tasks</th><th>Mock calls</th><th>Pass</th><th>Enrolled</th><th>Completed</th><th></th></tr></thead>
+      <tbody>{% for it in p.items %}
+        <tr><td><b>{{ it.c.title }}</b>{% if it.c.section %}<br><span class="small muted">{{ it.c.section }}</span>{% endif %}</td>
+          <td>{% if it.c.is_published %}<span class="chip good">Live</span>{% else %}<span class="chip muted">Coming soon</span>{% endif %}</td>
+          <td class="num">{% if it.modules %}{{ it.modules }} · {{ it.minutes }} min{% else %}—{% endif %}</td>
+          <td class="num">{% if it.questions %}{% if it.c.quiz_length < it.questions %}{{ it.c.quiz_length }} of {{ it.questions }}{% else %}{{ it.questions }}{% endif %}{% else %}—{% endif %}</td><td class="num">{{ it.tasks|default:"—" }}</td><td class="num">{{ it.scenarios|default:"—" }}</td>
+          <td class="num">{% if it.questions %}{{ it.c.pass_percent }}%{% elif it.scenarios %}{{ it.c.mock_pass_percent }}%{% else %}—{% endif %}</td>
+          <td class="num">{{ it.enrolled }}</td><td class="num">{{ it.completed }}</td>
+          <td><a href="{% url 'course' it.c.slug %}">Preview</a> · <a href="/django-admin/training/course/{{ it.c.id }}/change/">Edit</a></td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+  </section>
+  {% empty %}
+  <div class="card"><p class="muted">No programs yet. Run <code>python manage.py seed_trainings</code> to load the BillingFreedom curriculum.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

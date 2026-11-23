@@ -1,0 +1,23 @@
+{% extends "training/base.html" %}
+{% block title %}Sign-offs{% endblock %}
+{% block content %}
+<div class="stack">
+  <div><div class="kicker">Evaluator</div><h1 class="h1">Sign-offs</h1>
+    <p class="muted" style="margin-top:6px">{% if user.is_staff %}Everyone in the portal.{% else %}Employees assigned to you.{% endif %} Confirm hands-on tasks and shadowing days, and grade mock calls.</p></div>
+  {% if rows %}
+  <div class="tw"><table class="t">
+    <thead><tr><th>Employee</th><th>Tasks to sign off</th><th>Days to confirm</th><th>Mock calls to pass</th><th>Go-live</th><th></th></tr></thead>
+    <tbody>{% for r in rows %}
+      <tr><td><b>{{ r.u.profile.display_name }}</b><br><span class="small muted">{{ r.u.profile.get_team_display|default:r.u.email }}</span></td>
+        <td class="num">{% if r.tasks %}<span class="chip warn">{{ r.tasks }}</span>{% else %}—{% endif %}</td>
+        <td class="num">{% if r.days %}<span class="chip warn">{{ r.days }}</span>{% else %}—{% endif %}</td>
+        <td class="num">{{ r.mock|default:"—" }}</td>
+        <td>{% if r.u.profile.cleared_at %}<span class="chip good">Cleared</span>{% elif r.ready %}<span class="chip warn">Ready</span>{% else %}<span class="small muted">Not yet</span>{% endif %}</td>
+        <td><a class="btn small{% if not r.total %} ghost{% endif %}" href="{% url 'review_trainee' r.u.id %}">Open</a></td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}
+  <div class="card"><h2 class="h2">No one assigned to you yet</h2><p class="muted" style="margin-top:6px">Your admin sets you as the evaluator on each employee's page.</p></div>
+  {% endif %}
+</div>
+{% endblock %}

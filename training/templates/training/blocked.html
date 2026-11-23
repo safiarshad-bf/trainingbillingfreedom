@@ -1,0 +1,12 @@
+{% extends "training/base.html" %}
+{% block title %}Use your company computer{% endblock %}
+{% block content %}
+<div class="auth" style="min-height:50vh">
+  <div class="card" style="text-align:center;width:min(520px,100%)">
+    <div class="kicker">Company computers only</div>
+    <h1>The Academy opens only on your company computer</h1>
+    <p class="muted" style="margin:8px 0 14px">Sign in from your BillingFreedom® company computer to continue your training.</p>
+    <p class="small muted">If you are on your company computer and still see this, send this to your manager:<br><b class="num">Network address {{ ip|default:"unknown" }}</b></p>
+  </div>
+</div>
+{% endblock %}

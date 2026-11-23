@@ -1,0 +1,61 @@
+{% extends "training/base.html" %}
+{% block title %}Result · {{ course.title }}{% endblock %}
+{% block bodyattrs %} data-veil{% endblock %}
+{% block content %}
+<div class="stack">
+  <div>
+    {% if owner.id == user.id %}<a href="{% url 'course' course.slug %}" class="small">← {{ course.title }}</a>
+    {% else %}<a href="{% if user.is_staff %}{% url 'manage_employee' owner.id %}{% else %}{% url 'review_trainee' owner.id %}{% endif %}" class="small">← {{ owner.profile.display_name }}</a>{% endif %}
+    <div class="kicker" style="margin-top:12px">Quiz result · attempt {{ att.number }}{% if owner.id != user.id %} · {{ owner.profile.display_name }}{% endif %}</div>
+    <h1 class="h1">{{ course.title }}</h1>
+  </div>
+
+  <div class="grid2" style="align-items:start">
+    <div class="card stack" style="gap:14px">
+      <div class="row" style="gap:18px;align-items:flex-end">
+        <div class="big">{{ att.percent }}<small>%</small></div>
+        <div><span class="chip {% if att.passed %}good{% else %}bad{% endif %}">{% if att.passed %}Passed{% else %}Not passed{% endif %}</span>
+          <p class="small muted" style="margin-top:6px">{{ att.score }} of {{ att.total }} correct · pass mark {{ course.pass_percent }}%</p></div>
+      </div>
+      <p class="small muted">Submitted {{ att.submitted_at|date:"F j, Y · g:i:s A" }}{% if att.tz_name %} ({{ att.tz_name }}){% endif %}</p>
+      {% if owner.id == user.id %}
+        {% if att.passed %}
+          {% if st.state == "complete" %}<p class="notice">This training is complete.</p>
+          {% else %}<p class="notice">Quiz passed. Finish the remaining parts of this training to complete it.</p>{% endif %}
+          <a class="btn ghost" href="{% url 'course' course.slug %}">Back to the training</a>
+        {% else %}
+          <p class="notice accent">Review the questions you missed below, rewatch the videos if you need to, then try again. You can retake as many times as you need.</p>
+          <div class="row">
+            <form method="post" action="{% url 'quiz_start' course.slug %}">{% csrf_token %}<button class="btn" type="submit">Retake quiz</button></form>
+            <a class="btn ghost" href="{% url 'course' course.slug %}">Rewatch videos</a>
+          </div>
+        {% endif %}
+      {% endif %}
+    </div>
+    {% if cert %}
+    <div class="card stack" style="gap:12px">
+      <b>Certificate of completion</b>
+      <img class="cert-img" src="{% url 'certificate' cert.code 'png' %}" alt="Certificate of completion for {{ cert.employee_name }}">
+      <div class="row"><a class="btn" href="{% url 'certificate' cert.code 'pdf' %}?download=1">Download PDF</a><a class="btn ghost" href="{% url 'certificate' cert.code 'png' %}?download=1">Download image</a></div>
+      <span class="small muted">Certificate ID {{ cert.code }}{% if cert.renewal_due %} · renew by {{ cert.renewal_due|date:"F j, Y" }}{% endif %}</span>
+    </div>
+    {% endif %}
+  </div>
+
+  <section class="stack review" style="gap:10px" aria-labelledby="h-rev">
+    <h2 class="h2" id="h-rev">Answer review</h2>
+    {% for q in review %}
+    <details{% if not q.is_correct %} open{% endif %}>
+      <summary><span class="mk {% if q.is_correct %}y{% else %}n{% endif %}" aria-label="{% if q.is_correct %}Correct{% else %}Incorrect{% endif %}">{% if q.is_correct %}✓{% else %}✕{% endif %}</span><span>{{ forloop.counter }}. {{ q.text }}</span></summary>
+      <div class="body">
+        {% for c in q.choices %}
+          {% if c.id == q.correct %}<span><b style="color:var(--good)">Correct answer:</b> {{ c.text }}</span>{% endif %}
+          {% if c.id == q.picked and not q.is_correct %}<span><b style="color:var(--bad)">{% if owner.id == user.id %}Your{% else %}Their{% endif %} answer:</b> {{ c.text }}</span>{% endif %}
+        {% endfor %}
+        {% if q.explanation %}<span class="muted">{{ q.explanation }}</span>{% endif %}
+      </div>
+    </details>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

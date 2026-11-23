@@ -1,0 +1,51 @@
+{% extends "training/base.html" %}
+{% block title %}Video library{% endblock %}
+{% block bodyattrs %} data-veil{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="spread">
+    <div>
+      <div class="kicker">Video library</div>
+      <h1 class="h1">{% if active_name %}{{ active_name }} videos{% else %}All your videos{% endif %}</h1>
+      <p class="muted" style="margin-top:6px;max-width:70ch">Rewatch any video from your trainings while you work. Pick a system to see only its screens.</p>
+    </div>
+    <form method="get" class="libsearch" role="search">
+      {% if active %}<input type="hidden" name="system" value="{{ active }}">{% endif %}
+      <label class="sr" for="libq">Search videos</label>
+      <input id="libq" type="search" name="q" value="{{ term }}" placeholder="Search videos, e.g. referral">
+      <button class="btn ghost" type="submit">Search</button>
+    </form>
+  </div>
+
+  <nav class="filters" aria-label="Filter by system">
+    <a href="?{% if term %}q={{ term|urlencode }}{% endif %}" class="filter{% if not active %} on{% endif %}"{% if not active %} aria-current="true"{% endif %}>All</a>
+    {% for x in cats %}
+    <a href="?system={{ x.c.slug }}{% if term %}&amp;q={{ term|urlencode }}{% endif %}" class="filter sys-{{ x.c.slug }}{% if active == x.c.slug %} on{% endif %}"{% if active == x.c.slug %} aria-current="true"{% endif %}>{{ x.c.name }} <span>{{ x.n }}</span></a>
+    {% endfor %}
+  </nav>
+
+  {% if not groups %}
+    <div class="card"><h2 class="h2">No videos found</h2>
+      <p class="muted" style="margin-top:6px">{% if term or active %}Try another search or system.{% else %}Videos appear here once a training is assigned to you.{% endif %}</p></div>
+  {% endif %}
+
+  {% for g in groups %}
+  <section class="stack libgroup" style="gap:10px" aria-labelledby="lib{{ g.course.id }}">
+    <div><div class="kicker">{{ g.course.section }}</div><h2 class="h2" id="lib{{ g.course.id }}" style="margin-top:2px"><a href="{% url 'course' g.course.slug %}">{{ g.course.title }}</a></h2></div>
+    <div class="vids">
+      {% for it in g.items %}
+      <a class="vcard" href="{% url 'module' g.course.slug it.m.order %}">
+        <span class="thumb">{% if it.poster %}<img src="{{ it.poster }}" alt="" loading="lazy" draggable="false">{% endif %}
+          {% if it.m.minutes %}<span class="len">{{ it.m.minutes }} min</span>{% endif %}{% if it.done %}<span class="seen">✓ Watched</span>{% endif %}</span>
+        <span class="vbody">
+          <b>{{ it.m.title }}</b>
+          {% if it.m.summary %}<span class="small muted">{{ it.m.summary }}</span>{% endif %}
+          {% with cl=it.m.categories.all %}{% if cl %}<span class="syschips">{% for c in cl %}<span class="sys sys-{{ c.slug }}">{{ c.name }}</span>{% endfor %}</span>{% endif %}{% endwith %}
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

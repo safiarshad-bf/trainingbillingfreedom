@@ -1,0 +1,33 @@
+{% extends "training/base.html" %}
+{% block title %}Login details{% endblock %}
+{% block content %}
+<div class="stack" style="max-width:760px">
+  <div><a href="{% url 'manage_dashboard' %}" class="small">← Dashboard</a><div class="kicker" style="margin-top:12px">{% if info.reset %}Password reset{% else %}Employee added{% endif %}</div>
+    <h1 class="h1">Give these login details to the employee</h1>
+    <p class="muted" style="margin-top:6px">This password is shown only once. If it's lost, reset it again from the employee's page.</p></div>
+  <div class="card stack" style="gap:14px">
+    <div><label>Sign-in page</label><div class="pw" style="font-size:17px">{{ login_url }}</div></div>
+    <div><label>Email</label><div class="pw" style="font-size:17px">{{ info.email }}</div></div>
+    <div><label>Temporary password</label><div class="pw">{{ info.password }}</div></div>
+  </div>
+  <div class="card stack" style="gap:10px">
+    <b>Message you can copy and send</b>
+    <textarea id="msg" rows="7" readonly>Hi! Your BillingFreedom training account is ready.
+
+Sign in: {{ login_url }}
+Email: {{ info.email }}
+Temporary password: {{ info.password }}
+
+You'll be asked to choose your own password and fill in your profile, then you'll see your assigned trainings.</textarea>
+    <div class="row"><button class="btn small" type="button" id="copy">Copy message</button><span id="copied" class="small muted" aria-live="polite"></span></div>
+  </div>
+  <div class="row"><a class="btn" href="{% url 'manage_employee' info.user_id %}">Open employee</a><a class="btn ghost" href="{% url 'manage_employee_new' %}">Add another</a></div>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+document.getElementById("copy").addEventListener("click", () => {
+  const t = document.getElementById("msg"), s = document.getElementById("copied");
+  (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => s.textContent = "Copied.")
+    .catch(() => { t.select(); s.textContent = "Selected — press Ctrl+C to copy."; });
+});
+</script>{% endblock %}

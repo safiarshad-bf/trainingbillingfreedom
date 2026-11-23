@@ -1,0 +1,18 @@
+{% extends "training/base.html" %}
+{% load static %}
+{% block title %}Quiz · {{ course.title }}{% endblock %}
+{% block bodyattrs %} data-veil{% endblock %}
+{% block content %}
+<div class="stack">
+  <div>
+    <a href="{% url 'course' course.slug %}" class="small">← {{ course.title }}</a>
+    <div class="kicker" style="margin-top:12px">Quiz · attempt {{ att.number }}</div>
+    <h1 class="h1">{{ course.title }}</h1>
+    <p class="muted" style="margin-top:6px">{{ att.total }} questions · pass mark {{ course.pass_percent }}% ({{ need }} correct). Your first answer counts, so read every option before you choose.</p>
+  </div>
+  <div id="quiz" data-state="{% url 'api_attempt_state' att.id %}" data-answer="{% url 'api_answer' att.id %}" data-finish="{% url 'api_finish' att.id %}" data-need="{{ need }}">
+    <div class="qcard"><p class="muted">Loading questions…</p></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'training/js/quiz.js' %}"></script>{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "training/base.html" %}
+{% block title %}Academy confidentiality agreement{% endblock %}
+{% block content %}
+<div class="auth" style="min-height:auto">
+  <div class="card agreement" style="width:min(680px,100%)">
+    {% if accepted %}
+    <div class="kicker">Your agreement</div>
+    <h1>Academy confidentiality agreement</h1>
+    <p class="muted small">You accepted this agreement on {{ profile.agreement_accepted_at|date:"F j, Y · g:i A" }}{% if profile.agreement_signed_name %}, signed as <b>{{ profile.agreement_signed_name }}</b>{% endif %}.</p>
+    {% include "training/inc/agreement_text.html" %}
+    <a class="btn" href="{% url 'home' %}" style="margin-top:8px">Go to my trainings</a>
+    {% else %}
+    <div class="kicker">Step 3 of 3</div>
+    <h1>Before you start: keep training private</h1>
+    <p class="muted small" style="margin-bottom:6px">Read this, then sign with your full name. You only do this once.</p>
+    {% include "training/inc/agreement_text.html" %}
+    <form method="post" style="margin-top:18px">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% include "training/inc/field.html" with f=form.signed_name %}
+      {% include "training/inc/field.html" with f=form.agree %}
+      <button class="btn" type="submit" style="width:100%;margin-top:4px">I agree — see my trainings</button>
+    </form>
+    <form method="post" action="{% url 'logout' %}" style="margin-top:14px;text-align:center">{% csrf_token %}<button class="linkbtn small" type="submit">Log out</button></form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

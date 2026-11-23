@@ -1,0 +1,19 @@
+{% extends "training/base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="auth">
+  <div class="card">
+    <div class="kicker">BillingFreedom® Academy</div>
+    <h1>Sign in</h1>
+    <p class="muted small" style="margin-bottom:18px">Use the company email and password your admin gave you.</p>
+    {% if error %}<p class="alert" role="alert" style="margin-bottom:14px">{{ error }}</p>{% endif %}
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "training/inc/field.html" with f=form.email %}
+      {% include "training/inc/field.html" with f=form.password %}
+      <button class="btn" type="submit" style="width:100%;margin-top:6px">Sign in</button>
+    </form>
+    <p class="muted small" style="margin-top:18px">Forgot your password? Ask your admin to reset it. You'll get a new temporary password.</p>
+  </div>
+</div>
+{% endblock %}

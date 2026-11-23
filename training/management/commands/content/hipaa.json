@@ -1,0 +1,369 @@
+{
+ "modules": [
+  {
+   "id": "basics",
+   "title": "HIPAA basics",
+   "min": 3,
+   "blurb": "What the law is, its rules, and who enforces it",
+   "html": "\n<p class=\"lead\">HIPAA is the <b>Health Insurance Portability and Accountability Act of 1996</b>, a US federal law. For your job it comes down to one idea: a patient's health information is private, and every person who handles it must protect it.</p>\n<h3>How HIPAA grew</h3>\n<div class=\"timeline\">\n  <div><b>1996</b>HIPAA becomes law</div>\n  <div><b>2003</b>Privacy Rule takes effect</div>\n  <div><b>2005</b>Security Rule takes effect</div>\n  <div><b>2009</b>HITECH Act: breach notification, business associates directly liable, higher penalties</div>\n  <div><b>2013</b>Omnibus Rule puts HITECH changes into the regulations</div>\n</div>\n<h3>The rules you work under</h3>\n<div class=\"cards\">\n  <div class=\"c\"><span class=\"tag\">Privacy Rule</span><h4>Who may see and share PHI</h4><p>Sets when patient information may be used or disclosed, and gives patients rights over their records.</p></div>\n  <div class=\"c\"><span class=\"tag\">Security Rule</span><h4>How electronic PHI is protected</h4><p>Requires administrative, physical and technical safeguards for ePHI.</p></div>\n  <div class=\"c\"><span class=\"tag\">Breach Notification Rule</span><h4>What happens when it goes wrong</h4><p>Requires notice to patients, HHS and sometimes the media after a breach.</p></div>\n  <div class=\"c\"><span class=\"tag\">Enforcement Rule</span><h4>Investigations and penalties</h4><p>How violations are investigated and how civil money penalties are set.</p></div>\n</div>\n<h3>Who enforces it</h3>\n<ul>\n  <li><b>HHS Office for Civil Rights (OCR)</b> investigates complaints and breaches and issues civil penalties.</li>\n  <li><b>The US Department of Justice</b> prosecutes criminal HIPAA cases.</li>\n  <li><b>State attorneys general</b> can also bring HIPAA cases on behalf of state residents.</li>\n</ul>\n<div class=\"note info\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/></svg><div>As a VMA, biller or credentialing specialist you see patient information all day: schedules, insurance cards, charts, benefits sheets, claims, EOBs, portal messages. <b>Every call and every screen is a HIPAA moment.</b></div></div>"
+  },
+  {
+   "id": "phi",
+   "title": "What counts as PHI",
+   "min": 4,
+   "blurb": "The definition, the 18 identifiers, and examples",
+   "html": "\n<p class=\"lead\"><b>Protected health information (PHI)</b> is health information that identifies a patient, or could reasonably be used to identify one, and that a covered entity or business associate creates, receives, keeps or sends.</p>\n<p>It covers a patient's past, present or future physical or mental health, the care they receive, and <b>payment for that care</b>. It is PHI in every form: spoken, on paper, or electronic. Electronic PHI is called <b>ePHI</b>.</p>\n<h3>The 18 identifiers</h3>\n<p>Health information linked to any of these is PHI:</p>\n<div class=\"chips\">\n  <span>Names</span><span>Addresses smaller than a state (street, city, ZIP)</span><span>Dates tied to the patient (birth, visit, admission, discharge, death) and ages over 89</span><span>Phone numbers</span><span>Fax numbers</span><span>Email addresses</span><span>Social Security numbers</span><span>Medical record numbers</span><span>Health plan member IDs</span><span>Account numbers</span><span>Certificate or license numbers</span><span>Vehicle IDs and license plates</span><span>Device IDs and serial numbers</span><span>Web URLs</span><span>IP addresses</span><span>Fingerprints and voiceprints</span><span>Full-face photos</span><span>Any other unique number, code or characteristic</span>\n</div>\n<div class=\"dd\">\n  <div class=\"do\"><h4><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg> This is PHI</h4><ul><li>A schedule showing patient names and visit times</li><li>A photo of an insurance card</li><li>A benefits sheet, claim, EOB or ERA with patient names</li><li>A patient portal message or voicemail</li><li>Confirming that someone <b>is a patient</b> at the practice</li></ul></div>\n  <div class=\"dont\"><h4><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg> This is not PHI</h4><ul><li>The practice's office hours or address</li><li>A blank new-patient form</li><li>De-identified totals, such as \"42 new OB patients in October\"</li><li>A CPT code or the patient's state on its own, with nothing that identifies the person</li></ul></div>\n</div>\n<div class=\"note\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4M12 17h.01\"/></svg><div><b>Reproductive health information is PHI like any other.</b> Pregnancy, contraception, fertility and miscarriage details get HIPAA's full protection. A 2024 federal rule that added extra protections was struck down by a federal court in June 2025, and many states have their own stricter laws. Never confirm a pregnancy or visit to anyone who is not authorized, and send any outside request (lawyers, police, employers) to the practice manager.</div></div>"
+  },
+  {
+   "id": "who",
+   "title": "Who must follow HIPAA",
+   "min": 3,
+   "blurb": "Covered entities, business associates and you",
+   "html": "\n<p class=\"lead\">HIPAA applies to organizations that handle PHI, and to every person who works for them.</p>\n<div class=\"cards\">\n  <div class=\"c\"><span class=\"tag\">Covered entities</span><h4>Providers, plans, clearinghouses</h4><p>Doctors, clinics and hospitals that bill electronically; health plans and insurers; healthcare clearinghouses.</p></div>\n  <div class=\"c\"><span class=\"tag\">Business associates</span><h4>Companies working for them</h4><p>Billing companies, EHR and IT vendors, cloud storage, shredding services: anyone who creates, receives, keeps or sends PHI for a covered entity. Their subcontractors count too.</p></div>\n  <div class=\"c\"><span class=\"tag\">Workforce</span><h4>Every person</h4><p>Employees, trainees and volunteers under the organization's control. That includes you.</p></div>\n</div>\n<h3>Where BillingFreedom® fits</h3>\n<ul>\n  <li>BillingFreedom® is a <b>business associate</b> of each client practice and works under a <b>Business Associate Agreement (BAA)</b>.</li>\n  <li>Since the HITECH Act, business associates are <b>directly liable</b> for HIPAA violations, the same as the practice.</li>\n  <li>You follow four sets of rules at once: HIPAA, the BAA, BillingFreedom® policy, and each practice's own policies.</li>\n</ul>\n<div class=\"note info\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/></svg><div><b>HIPAA follows the data.</b> Working from outside the United States changes nothing: the same rules apply to every US patient record you touch.</div></div>"
+  },
+  {
+   "id": "privacy",
+   "title": "Privacy Rule: using and sharing PHI",
+   "min": 5,
+   "blurb": "TPO, authorizations, minimum necessary, family and minors",
+   "html": "\n<p class=\"lead\">The Privacy Rule answers one question: <b>may this information be used or shared, with this person, for this purpose?</b></p>\n<h3>Allowed without the patient's authorization: TPO</h3>\n<div class=\"cards\">\n  <div class=\"c\"><span class=\"tag\">Treatment</span><h4>Providing care</h4><p>Scheduling, sending records to a referring doctor, coordinating care.</p></div>\n  <div class=\"c\"><span class=\"tag\">Payment</span><h4>Getting paid</h4><p>Verifying eligibility, prior authorizations, submitting claims, working denials, patient statements.</p></div>\n  <div class=\"c\"><span class=\"tag\">Operations</span><h4>Running the practice</h4><p>Quality reviews, audits, training, business planning.</p></div>\n</div>\n<h3>Needs the patient's written authorization</h3>\n<ul>\n  <li>Marketing that uses the patient's information, and any sale of PHI</li>\n  <li>Most uses of psychotherapy notes</li>\n  <li>Sharing with employers, lawyers, life insurers or anyone else outside TPO, unless another HIPAA rule allows it</li>\n</ul>\n<p>Some disclosures are allowed for legal or public-health reasons: court orders, public health reporting, abuse reporting, some law-enforcement requests. <b>These are decided by the practice, not by you.</b> Take the requester's details and pass the request to the practice manager or privacy officer.</p>\n<h3>Minimum necessary</h3>\n<p>Use, share or request <b>only the PHI needed for the task</b>. Booking an appointment does not need the full chart. A payer asking for one visit's notes gets that visit, not the whole record. (It does not apply when a provider shares for treatment, or when the patient asks for her own record.)</p>\n<h3>Family, friends and personal representatives</h3>\n<ul>\n  <li><b>Adult patients:</b> share with family or friends only if the patient has authorized them, for example on a release form in the chart. If there is no authorization, take a message.</li>\n  <li><b>Personal representatives</b> such as a legal guardian or healthcare power of attorney can act for the patient.</li>\n  <li><b>Minors:</b> parents are usually the personal representative, but state law lets minors consent to some care on their own (often reproductive and sexual health). That information can be confidential even from parents. Follow the practice's policy and ask clinical staff.</li>\n</ul>\n<h3>Incidental disclosures</h3>\n<p>HIPAA allows small, unavoidable disclosures if reasonable safeguards are in place, such as calling a patient's name in a waiting room. It does not excuse carelessness, like a chart left open on a screen-share.</p>"
+  },
+  {
+   "id": "rights",
+   "title": "Patients' rights",
+   "min": 4,
+   "blurb": "Access, amendments, restrictions and confidential communications",
+   "html": "\n<p class=\"lead\">HIPAA gives patients rights over their own information. When a patient asks to use one of these rights, <b>take the request and route it the practice's way</b>. Never refuse it yourself.</p>\n<div class=\"cards\">\n  <div class=\"c\"><span class=\"tag\">Notice</span><h4>Notice of Privacy Practices</h4><p>The practice must give patients its privacy notice and post it.</p></div>\n  <div class=\"c\"><span class=\"tag\">Access</span><h4>Copies of their records</h4><p>Generally within <b>30 days</b> (one 30-day extension with written notice), in the format requested when practical, for a reasonable cost-based fee.</p></div>\n  <div class=\"c\"><span class=\"tag\">Amendment</span><h4>Ask for a correction</h4><p>The practice responds within 60 days.</p></div>\n  <div class=\"c\"><span class=\"tag\">Accounting</span><h4>List of disclosures</h4><p>Patients can ask who their information was shared with outside TPO.</p></div>\n  <div class=\"c\"><span class=\"tag\">Restrictions</span><h4>Limit what is shared</h4><p>If a patient <b>pays in full out of pocket</b> and asks that the visit not go to her health plan, the practice <b>must</b> agree. Do not submit that claim.</p></div>\n  <div class=\"c\"><span class=\"tag\">Confidential communications</span><h4>How to reach them</h4><p>\"Call my cell only, never my home.\" Reasonable requests must be honored. Note them in the chart and follow them.</p></div>\n</div>\n<div class=\"note info\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/></svg><div>Patients can complain to the practice or to HHS OCR. <b>Retaliating against anyone who complains is illegal.</b></div></div>"
+  },
+  {
+   "id": "security",
+   "title": "Security Rule & your daily habits",
+   "min": 5,
+   "blurb": "Safeguards, passwords, phishing, remote work",
+   "html": "\n<p class=\"lead\">The Security Rule protects electronic PHI so it stays <b>confidential</b> (only the right people see it), <b>intact</b> (nobody changes it wrongly) and <b>available</b> (it's there when care needs it).</p>\n<div class=\"cards\">\n  <div class=\"c\"><span class=\"tag\">Administrative</span><h4>Policies and people</h4><p>Risk analysis, a security officer, workforce training, access only to what your job needs, a sanction policy.</p></div>\n  <div class=\"c\"><span class=\"tag\">Physical</span><h4>Places and devices</h4><p>Locked offices, a private workspace, screens others can't see, controls on devices and media.</p></div>\n  <div class=\"c\"><span class=\"tag\">Technical</span><h4>Systems</h4><p>Unique user IDs, automatic logoff, encryption, audit logs that record who opened which chart.</p></div>\n</div>\n<h3>Your daily habits</h3>\n<div class=\"dd\">\n  <div class=\"do\"><h4><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg> Always</h4><ul>\n    <li>Work only on your secured BillingFreedom® remote PC</li>\n    <li>Lock your screen (<b>Windows + L</b>) every time you step away, even for a minute</li>\n    <li>Use strong, unique passwords and multi-factor sign-in wherever it's offered</li>\n    <li>Work in a private room with a headset, screen facing away from others</li>\n    <li>Open only the charts your task needs, and close the EHR when you're done</li>\n  </ul></div>\n  <div class=\"dont\"><h4><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg> Never</h4><ul>\n    <li>Share your login, or use someone else's</li>\n    <li>Put PHI on a personal phone, personal email, WhatsApp, USB drive or home printer</li>\n    <li>Take photos or screenshots of patient information</li>\n    <li>Paste PHI into public AI chatbots, translators or file converters. Use only tools BillingFreedom® has approved for PHI</li>\n    <li>Look up a patient out of curiosity: every chart you open is logged</li>\n  </ul></div>\n</div>\n<h3>Spot phishing</h3>\n<ul>\n  <li>Urgent requests to \"confirm your password\" or \"verify your account\"</li>\n  <li>A sender address that doesn't match the name, or links that go somewhere unexpected</li>\n  <li>Unexpected attachments, invoices or shared files</li>\n</ul>\n<div class=\"note\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4M12 17h.01\"/></svg><div>Don't click, don't reply, don't forward it to coworkers. <b>Report it to your supervisor.</b> If you already clicked or typed a password, report it immediately.</div></div>\n<div class=\"note info\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/></svg><div>HHS proposed a Security Rule update in January 2025 that would make encryption and multi-factor authentication mandatory. As of late 2026 it is not final, but treat both as standard practice now.</div></div>"
+  },
+  {
+   "id": "breach",
+   "title": "Breaches & incidents",
+   "min": 4,
+   "blurb": "What a breach is, deadlines, and what you do",
+   "html": "\n<p class=\"lead\">A <b>breach</b> is an unauthorized use or disclosure of PHI that compromises its privacy or security. It is <b>presumed to be a breach</b> unless a risk assessment shows a low probability that the information was compromised.</p>\n<h3>Common examples</h3>\n<div class=\"chips\"><span>Email or fax sent to the wrong recipient</span><span>Statement mailed to the wrong address</span><span>Lost or stolen unencrypted laptop or phone</span><span>Account taken over by phishing</span><span>Snooping in charts</span><span>Patient details posted on social media</span></div>\n<h3>The risk assessment looks at four things</h3>\n<ul><li>What PHI was involved and how identifiable it is</li><li>Who received or used it</li><li>Whether it was actually viewed or acquired</li><li>How far the risk was reduced (for example, the recipient confirmed deletion)</li></ul>\n<h3>Notification deadlines</h3>\n<div class=\"tw\"><table>\n  <thead><tr><th>Who is notified</th><th>When</th></tr></thead>\n  <tbody>\n    <tr><td>Affected patients</td><td>Without unreasonable delay, <b>no later than 60 days</b> after discovery</td></tr>\n    <tr><td>HHS: 500 or more patients</td><td>Within 60 days of discovery</td></tr>\n    <tr><td>HHS: fewer than 500</td><td>Within 60 days after the end of the calendar year</td></tr>\n    <tr><td>Media: 500+ residents of one state</td><td>Prominent media outlets in that state, within 60 days</td></tr>\n    <tr><td>Business associate to the practice</td><td>Without unreasonable delay, no later than 60 days</td></tr>\n  </tbody></table></div>\n<p>The clock starts when <b>anyone in the workforce</b> knew, or should have known, about the breach. A mistake you keep to yourself is still \"discovered\" the day it happened.</p>\n<h3>What you do</h3>\n<ol class=\"steps\">\n  <li><span><b>Stop and contain.</b> Recall the email if you can. Don't forward anything.</span></li>\n  <li><span><b>Report it to your supervisor right away</b>, the same hour.</span></li>\n  <li><span><b>Write down the facts</b>: what was sent or seen, to whom, when. Don't investigate alone or contact the patient unless you're told to.</span></li>\n</ol>\n<div class=\"note info\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/></svg><div>Reporting quickly is always the right move. Hiding a mistake turns an incident into a much bigger problem.</div></div>"
+  },
+  {
+   "id": "penalties",
+   "title": "Penalties & enforcement",
+   "min": 3,
+   "blurb": "Civil tiers, criminal penalties and sanctions",
+   "html": "\n<p class=\"lead\">HIPAA violations carry penalties for organizations <b>and for individuals</b>.</p>\n<h3>Civil money penalties (OCR)</h3>\n<div class=\"tw\"><table>\n  <thead><tr><th>Tier</th><th>Situation</th><th>Per violation</th></tr></thead>\n  <tbody>\n    <tr><td>1</td><td>Didn't know and couldn't reasonably have known</td><td class=\"num\">$145 – $73,011</td></tr>\n    <tr><td>2</td><td>Reasonable cause, not willful neglect</td><td class=\"num\">$1,461 – $73,011</td></tr>\n    <tr><td>3</td><td>Willful neglect, corrected within 30 days</td><td class=\"num\">$14,602 – $73,011</td></tr>\n    <tr><td>4</td><td>Willful neglect, not corrected</td><td class=\"num\">$73,011 – $2,190,294</td></tr>\n  </tbody></table></div>\n<p class=\"status\">Inflation-adjusted amounts in use in 2026. Each type of violation can reach about $2.19 million per year.</p>\n<h3>Criminal penalties (Department of Justice)</h3>\n<div class=\"tw\"><table>\n  <thead><tr><th>Offense</th><th>Fine</th><th>Prison</th></tr></thead>\n  <tbody>\n    <tr><td>Knowingly obtaining or disclosing PHI</td><td class=\"num\">up to $50,000</td><td class=\"num\">up to 1 year</td></tr>\n    <tr><td>Under false pretenses</td><td class=\"num\">up to $100,000</td><td class=\"num\">up to 5 years</td></tr>\n    <tr><td>To sell it, for commercial advantage, personal gain or malicious harm</td><td class=\"num\">up to $250,000</td><td class=\"num\">up to 10 years</td></tr>\n  </tbody></table></div>\n<h3>At BillingFreedom®</h3>\n<p>HIPAA requires every organization to apply sanctions to workforce members who break privacy rules. A violation of HIPAA or BillingFreedom® policy leads to disciplinary action, up to and including termination.</p>"
+  },
+  {
+   "id": "phone",
+   "title": "HIPAA on the phone & in the inbox",
+   "min": 5,
+   "blurb": "Real VMA situations and the right move",
+   "html": "\n<p class=\"lead\">Most HIPAA decisions you make happen live, on a call or in a message. Start every one the same way: <b>verify at least two identifiers</b>, such as full name and date of birth, before you discuss anything.</p>\n<div class=\"scen\">\n  <div><div class=\"q\">A husband calls for his wife's test results. No authorization is on file.</div><div class=\"a\"><b>Right move:</b> politely explain you can't share her information without her authorization. Ask her to call, or to add him as an authorized contact.</div></div>\n  <div><div class=\"q\">A parent calls about her 16-year-old daughter's visit.</div><div class=\"a\"><b>Right move:</b> follow the practice's policy for minors. Some services are confidential under state law. If unsure, take a message for clinical staff.</div></div>\n  <div><div class=\"q\">A caller says she's from a law office (or the police) and asks if someone is a patient.</div><div class=\"a\"><b>Right move:</b> don't confirm or deny. Take her name, organization and number, and pass it to the practice manager or privacy officer.</div></div>\n  <div><div class=\"q\">You need to leave a voicemail.</div><div class=\"a\"><b>Right move:</b> your name, the practice name and a callback number only. Never results, diagnoses, balances or the visit reason. If the patient asked for discretion, leave only your first name and number.</div></div>\n  <div><div class=\"q\">A patient asks you to text or email her results or forms.</div><div class=\"a\"><b>Right move:</b> use only the practice's approved secure channels, such as the patient portal or its secure messaging tool. Never your own phone or email.</div></div>\n  <div><div class=\"q\">You realize you opened the wrong patient's chart, or sent info to the wrong person.</div><div class=\"a\"><b>Right move:</b> stop, close it, don't document in it, and tell your supervisor right away if anything was shared.</div></div>\n  <div><div class=\"q\">A friend asks whether her neighbor is a patient where you work.</div><div class=\"a\"><b>Right move:</b> say nothing about any patient, not even whether they are one.</div></div>\n  <div><div class=\"q\">A call was funny or upsetting and you want to post about it.</div><div class=\"a\"><b>Right move:</b> never post about patients or calls, even without names. Details can identify someone.</div></div>\n</div>\n<div class=\"note\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4M12 17h.01\"/></svg><div><b>When in doubt, don't share.</b> Take a message, verify, and ask your supervisor. A short delay never breaks HIPAA; a wrong disclosure can.</div></div>\n<p>You've finished the training content. The assessment has 25 questions; you need <b>20 correct (80%)</b> to pass and get your certificate.</p>"
+  }
+ ],
+ "questions": [
+  {
+   "m": "phi",
+   "q": "What is PHI?",
+   "o": [
+    "Any health statistic a hospital publishes, even without patient names",
+    "Health or payment information that identifies a patient, in any form",
+    "Only the diagnosis and treatment notes written by the doctor",
+    "Only patient information stored electronically, such as in the EHR or a billing system"
+   ],
+   "a": 1,
+   "e": "PHI is individually identifiable health information, including payment information, held or sent by a covered entity or business associate. It is PHI whether spoken, on paper or electronic."
+  },
+  {
+   "m": "phi",
+   "q": "Which of these is PHI?",
+   "o": [
+    "The practice's office hours",
+    "A blank new-patient form",
+    "A spreadsheet of patient names and their appointment dates",
+    "\"We saw 42 new OB patients in October\" with no other details"
+   ],
+   "a": 2,
+   "e": "Names linked to appointment dates identify patients and their care. Office hours, blank forms and de-identified totals are not PHI."
+  },
+  {
+   "m": "phi",
+   "q": "Which of these is one of HIPAA's 18 identifiers?",
+   "o": [
+    "The state the patient lives in",
+    "A patient's email address",
+    "A CPT code on its own",
+    "The practice's public phone number"
+   ],
+   "a": 1,
+   "e": "Email addresses are on the list. A state on its own is allowed in de-identified data, and a CPT code alone doesn't identify anyone."
+  },
+  {
+   "m": "phone",
+   "q": "A caller says she is the patient and asks about her appointment. What do you do first?",
+   "o": [
+    "Verify at least two identifiers, such as full name and date of birth",
+    "Ask only for her Social Security number, since that proves who she is",
+    "Share the details if she already knows the appointment date, time and doctor",
+    "Ask her to email a photo of her ID to your personal address to check it"
+   ],
+   "a": 0,
+   "e": "Always verify two identifiers before discussing anything. Never move PHI to personal email."
+  },
+  {
+   "m": "phone",
+   "q": "A husband calls for his adult wife's test results. No authorization is on file. What do you do?",
+   "o": [
+    "Share them, because a spouse counts as family and is usually listed as the emergency contact in her chart",
+    "Share them if he can confirm her full name, date of birth and address",
+    "Explain you can't share without her authorization, and ask her to call or add him as an authorized contact",
+    "Read him the results but leave out the diagnosis, so no sensitive details are shared"
+   ],
+   "a": 2,
+   "e": "Adults control who receives their information. Without her authorization in the chart, you take a message and don't share."
+  },
+  {
+   "m": "privacy",
+   "q": "What does \"minimum necessary\" mean?",
+   "o": [
+    "Share the full chart so nothing is missed",
+    "Use, share or request only the PHI needed for the task",
+    "Collect as little information as possible at registration",
+    "Train only the minimum number of staff on HIPAA"
+   ],
+   "a": 1,
+   "e": "Minimum necessary limits PHI to what the task needs. Registration still needs complete, accurate demographics."
+  },
+  {
+   "m": "privacy",
+   "q": "Which of these does NOT need the patient's written authorization?",
+   "o": [
+    "Sending a claim to the patient's insurance for payment",
+    "Using the patient's recovery story in the practice's marketing post",
+    "Selling a list of patient names and addresses to a vendor",
+    "Sending her visit notes to her employer at the employer's request"
+   ],
+   "a": 0,
+   "e": "Payment is part of TPO (treatment, payment, operations), which HIPAA allows without authorization. Marketing, sale of PHI and employer requests need authorization."
+  },
+  {
+   "m": "phone",
+   "q": "Which voicemail is appropriate?",
+   "o": [
+    "\"This is Sana. Good news: your lab results came back normal. Call us at [number].\"",
+    "\"This is Sana from the practice. Please call about your $240 balance.\"",
+    "\"This is Sana from the practice. Please call us back at [number].\"",
+    "\"This is Sana, calling to set up your diabetes follow-up. Please call [number].\""
+   ],
+   "a": 2,
+   "e": "Leave only your name, the practice and a callback number. Never results, balances, diagnoses or the visit reason."
+  },
+  {
+   "m": "security",
+   "q": "You need to step away from your computer for two minutes. What do you do?",
+   "o": [
+    "Nothing, two minutes is fine",
+    "Minimize the EHR window",
+    "Lock the screen (Windows + L)",
+    "Ask a family member to watch it"
+   ],
+   "a": 2,
+   "e": "Lock your screen every time you step away. Minimizing a window doesn't protect anything."
+  },
+  {
+   "m": "security",
+   "q": "Which of these is a technical safeguard?",
+   "o": [
+    "A sanction policy for staff who break the privacy rules",
+    "Unique user IDs, automatic logoff and audit logs",
+    "Locked office doors and a visitor sign-in sheet at the front desk",
+    "Annual HIPAA training with a signed attendance record"
+   ],
+   "a": 1,
+   "e": "Technical safeguards are built into systems. Sanction policies and training are administrative; locked doors are physical."
+  },
+  {
+   "m": "security",
+   "q": "A coworker's EHR login is locked and she asks to use yours. What do you do?",
+   "o": [
+    "Let her use it, but ask her to log out and tell you as soon as she's done so you can change it",
+    "Log in for her and stay nearby while she finishes her work",
+    "Refuse, and help her contact the practice or IT to reset her access",
+    "Text her the password so she can keep working until IT resets her login"
+   ],
+   "a": 2,
+   "e": "Never share credentials. Everything done under your login is recorded as you."
+  },
+  {
+   "m": "security",
+   "q": "An email \"from IT\" asks you to confirm your EHR password through a link. What do you do?",
+   "o": [
+    "Click the link and confirm quickly so your account isn't locked",
+    "Forward it to your coworkers to ask whether it looks real",
+    "Reply to the email and ask IT to confirm the request came from them",
+    "Don't click or reply, and report it to your supervisor"
+   ],
+   "a": 3,
+   "e": "This is classic phishing. Don't interact with it; report it. If you already clicked, report that immediately too."
+  },
+  {
+   "m": "security",
+   "q": "Can you paste a patient's name and diagnosis into a free public AI chatbot to help draft a message?",
+   "o": [
+    "Yes, as long as you delete the chat as soon as you're done",
+    "Yes, if you leave out the last name and the date of birth",
+    "No. Use only tools BillingFreedom® has approved for PHI",
+    "Yes, if the tool is well known and says it keeps chats private"
+   ],
+   "a": 2,
+   "e": "Public tools aren't covered by a business associate agreement. Putting PHI into them is an unauthorized disclosure."
+  },
+  {
+   "m": "security",
+   "q": "Which remote work setup follows the rules?",
+   "o": [
+    "Your own personal laptop at home, with antivirus installed and the screen locked when you step away",
+    "Secured company remote PC in a private room, with a headset and the screen out of view",
+    "A shared family computer in the living room, with the work passwords saved in the browser",
+    "A laptop on speakerphone at a quiet café table, facing the wall"
+   ],
+   "a": 1,
+   "e": "Work only on the secured company PC, in private, using a headset."
+  },
+  {
+   "m": "security",
+   "q": "You're curious about a well-known person who is a patient. Is it OK to open her chart without a work reason?",
+   "o": [
+    "Yes, as long as you don't tell anyone what you saw",
+    "Yes, because your EHR access lets you open any chart in the practice",
+    "Yes, if you only look at the demographics and not the clinical notes",
+    "No. It's a HIPAA violation, and the EHR logs every chart you open"
+   ],
+   "a": 3,
+   "e": "Having access isn't permission. Snooping is a violation and is caught through audit logs."
+  },
+  {
+   "m": "breach",
+   "q": "Which of these must you report to your supervisor right away?",
+   "o": [
+    "You saw a patient's name on the schedule while booking another patient",
+    "You emailed a patient's benefits sheet to the wrong office",
+    "You verified a patient's coverage on the payer portal using the clinic's account",
+    "You left a callback-only voicemail on the patient's home phone"
+   ],
+   "a": 1,
+   "e": "Sending PHI to the wrong recipient is a possible breach. Report every suspected incident immediately; compliance decides whether it must be reported further."
+  },
+  {
+   "m": "breach",
+   "q": "After a breach is discovered, affected patients must be notified no later than:",
+   "o": [
+    "60 calendar days",
+    "90 calendar days after discovery",
+    "6 months after discovery",
+    "The end of the calendar year"
+   ],
+   "a": 0,
+   "e": "Notice must go out without unreasonable delay and no later than 60 days after discovery."
+  },
+  {
+   "m": "breach",
+   "q": "A breach affects 600 patients in one state. Who must be notified?",
+   "o": [
+    "Only the patients, by letter within 60 days",
+    "The patients now, and HHS in its yearly report at the end of the year",
+    "The patients, HHS, and prominent media outlets in that state",
+    "Only HHS, which then contacts the patients and the media"
+   ],
+   "a": 2,
+   "e": "Breaches involving more than 500 residents of a state require notice to the patients, HHS (within 60 days) and the media."
+  },
+  {
+   "m": "breach",
+   "q": "When does the breach clock start?",
+   "o": [
+    "When the first patient complains about the incident",
+    "When anyone in the workforce knew, or should have known, about it",
+    "When the compliance team finishes its investigation and confirms the breach",
+    "When the employee who made the mistake reports it to their supervisor"
+   ],
+   "a": 1,
+   "e": "Discovery is the day any workforce member knew or reasonably should have known. That's why you report right away."
+  },
+  {
+   "m": "basics",
+   "q": "Who enforces HIPAA's civil rules at the federal level?",
+   "o": [
+    "The Department of Justice (DOJ)",
+    "The Federal Trade Commission (FTC)",
+    "The HHS Office for Civil Rights (OCR)",
+    "The Centers for Disease Control and Prevention (CDC)"
+   ],
+   "a": 2,
+   "e": "OCR enforces the civil rules. The Department of Justice handles criminal cases, and state attorneys general can also act."
+  },
+  {
+   "m": "who",
+   "q": "Does HIPAA apply to BillingFreedom® and its employees?",
+   "o": [
+    "No. HIPAA applies only to doctors, hospitals and health plans, not billing firms",
+    "Only for Medicare and Medicaid patients, since those are federal programs",
+    "Only when employees work inside the US office, not from remote locations abroad",
+    "Yes. BillingFreedom® is a business associate, and every employee must follow HIPAA"
+   ],
+   "a": 3,
+   "e": "Business associates and their workforce are bound by HIPAA and the BAA, wherever they work."
+  },
+  {
+   "m": "rights",
+   "q": "A patient asks for a copy of her medical records. The practice generally must respond within:",
+   "o": [
+    "15 business days, with no extension",
+    "30 days (one 30-day extension allowed)",
+    "90 days (one 30-day extension allowed)",
+    "60 days from the date of the request"
+   ],
+   "a": 1,
+   "e": "The right of access requires a response within 30 days, with one 30-day extension if the patient is told in writing. Take the request and route it."
+  },
+  {
+   "m": "rights",
+   "q": "A patient pays in full out of pocket and asks that the visit not be sent to her health plan. The practice must:",
+   "o": [
+    "Agree, and not submit that claim to her plan",
+    "Refuse, because every visit must be billed to the patient's plan",
+    "Agree, but still send the claim so her plan has a full record",
+    "Agree only if the doctor approves the request in writing"
+   ],
+   "a": 0,
+   "e": "Patients have the right to restrict disclosure to their health plan for services they pay for in full out of pocket."
+  },
+  {
+   "m": "penalties",
+   "q": "Knowingly obtaining or disclosing PHI with intent to sell it can lead to:",
+   "o": [
+    "Fines up to $50,000 and up to 1 year in prison",
+    "Fines up to $100,000 and up to 5 years in prison",
+    "A civil fine only; HIPAA has no prison terms",
+    "Fines up to $250,000 and up to 10 years in prison"
+   ],
+   "a": 3,
+   "e": "This is the highest criminal tier under HIPAA."
+  },
+  {
+   "m": "phone",
+   "q": "A friend asks whether her neighbor is a patient at the practice you work for. What do you say?",
+   "o": [
+    "Nothing about any patient, not even whether they are one",
+    "Confirm she's a patient, but don't share why she comes in",
+    "Tell her only if she promises to keep it between the two of you",
+    "Say you can't tell her, but give a hint that she'll understand"
+   ],
+   "a": 0,
+   "e": "Even confirming that someone is a patient discloses PHI."
+  }
+ ]
+}

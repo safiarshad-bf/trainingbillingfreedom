@@ -1,0 +1,22 @@
+{% extends "training/base.html" %}
+{% block title %}Assign programs{% endblock %}
+{% block content %}
+<div class="stack" style="max-width:760px">
+  <div><a href="{% url 'manage_dashboard' %}" class="small">← Dashboard</a><div class="kicker" style="margin-top:12px">Admin</div><h1 class="h1">Assign a program</h1>
+    <p class="muted" style="margin-top:6px">Assigning a program enrolls each person in every published course in it. Courses published later are added automatically.</p></div>
+  <form method="post" class="card">{% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="grid2" style="gap:0 16px">
+      {% include "training/inc/field.html" with f=form.program %}
+      {% include "training/inc/field.html" with f=form.due_date %}
+    </div>
+    <div class="row small" style="margin-bottom:6px"><button class="linkbtn" type="button" id="all">Select all</button> · <button class="linkbtn" type="button" id="none">Clear</button></div>
+    {% include "training/inc/field.html" with f=form.users %}
+    <button class="btn" type="submit">Assign</button>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+for (const [id, on] of [["all", true], ["none", false]])
+  document.getElementById(id).addEventListener("click", () => document.querySelectorAll('input[name="users"]').forEach(c => c.checked = on));
+</script>{% endblock %}

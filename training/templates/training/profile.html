@@ -1,0 +1,29 @@
+{% extends "training/base.html" %}
+{% block title %}Your profile{% endblock %}
+{% block content %}
+<div class="auth" style="min-height:auto">
+  <div class="card" style="width:min(620px,100%)">
+    <div class="kicker">{% if first_time %}Step 2 of {% if user.is_staff %}2{% else %}3{% endif %}{% else %}Your profile{% endif %}</div>
+    <h1>{% if first_time %}Tell us about you{% else %}Your details{% endif %}</h1>
+    <p class="muted small" style="margin-bottom:18px">Your full name is printed on your certificates, so spell it exactly as it should appear. Signed in as <b>{{ user.email }}</b>.</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% include "training/inc/field.html" with f=form.full_name %}
+      <div class="grid2" style="gap:0 16px">
+        {% include "training/inc/field.html" with f=form.phone %}
+        {% include "training/inc/field.html" with f=form.personal_email %}
+      </div>
+      {% include "training/inc/field.html" with f=form.address %}
+      <div class="grid2" style="gap:0 16px">
+        {% include "training/inc/field.html" with f=form.city %}
+        {% include "training/inc/field.html" with f=form.country %}
+      </div>
+      <div class="row" style="justify-content:space-between;margin-top:6px">
+        {% if not first_time %}<a href="{% url 'password_change' %}">Change password</a>{% else %}<span></span>{% endif %}
+        <button class="btn" type="submit">{% if first_time %}{% if user.is_staff %}Save and see my trainings{% else %}Save and continue{% endif %}{% else %}Save{% endif %}</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

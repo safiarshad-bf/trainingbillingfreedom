@@ -1,0 +1,18 @@
+# /etc/systemd/system/bf-training.service
+[Unit]
+Description=BillingFreedom Training Portal (gunicorn)
+After=network.target
+
+[Service]
+User=bftraining
+Group=www-data
+WorkingDirectory=/srv/bf-training/app
+RuntimeDirectory=bf-training
+ExecStart=/srv/bf-training/venv/bin/gunicorn portal.wsgi:application \
+    --workers 3 --bind unix:/run/bf-training/gunicorn.sock --umask 007 \
+    --timeout 60 --access-logfile - --error-logfile -
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
