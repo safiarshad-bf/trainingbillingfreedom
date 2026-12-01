@@ -61,7 +61,7 @@ class PortalTests(TestCase):
     def test_gate_needs_every_part(self):
         ready, items = golive_status(self.user)
         self.assertFalse(ready)
-        self.assertEqual(len(items), 3)
+        self.assertEqual(len(items), 4)   # HIPAA, live mock calls, mock call audit, shadowing
 
     def test_employee_cannot_open_admin(self):
         self.assertEqual(self.client.get("/manage/").status_code, 403)

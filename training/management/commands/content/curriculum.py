@@ -7,8 +7,8 @@ import json
 from pathlib import Path
 
 from .question_bank import bank_questions
-from .academy import (ATHENA_MODULES, ATHENA_QUESTIONS, CATEGORIES, ECW_MODULES, ECW_QUESTIONS, PA_MODULES, PA_QUESTIONS,
-                      REF_MODULES, REF_QUESTIONS)
+from .academy import (ATHENA_MODULES, ATHENA_QUESTIONS, CATEGORIES, ECW_MODULES, ECW_QUESTIONS, MOCK_MODULES, MOCK_QUESTIONS,
+                      PA_MODULES, PA_QUESTIONS, REF_MODULES, REF_QUESTIONS)
 from .insurance import (N1, N2, N3, N4, N5, N6, N7, N8, N9, N10, Q_INSURANCE, Q_PLANS, Q_PROVIDERS, DUR, mod as ins_mod)
 
 HERE = Path(__file__).resolve().parent
@@ -552,6 +552,12 @@ COURSES = {
                          summary="Routing controlled vs non-controlled medication refills safely.",
                          topics=["Refill request intake", "Controlled vs non-controlled medications", "Routing to the provider", "Pharmacy communication"]),
     # ---------------- go-live certification
+    "golive-mock-calls": dict(
+        title="Live mock calls", section="Go-Live Certification",
+        summary="Three example calls on a training demo EHR: a new patient appointment, a patient in pain and a refill request.",
+        topics=["New patient appointment: search first, portal, primary vs secondary, emergency contact", "Patient in pain: 911 / ER first, 0–10 scale, high-priority note",
+                "Refill request: last visit, controlled 30 days, regular 90 days, the provider decides"],
+        modules=MOCK_MODULES, questions=MOCK_QUESTIONS),
     "golive-mock-call-audit": dict(
         title="Mock call / roleplay audit", section="Go-Live Certification",
         summary="Three graded simulations: an inbound patient call, an insurance verification call and an angry-patient escalation.",
@@ -584,6 +590,7 @@ QUIZ_SIZE = {                         # questions per attempt (pool size in the 
     "athena-referrals": 6,            # 10
     "ins-referrals": 14,              # 29
     "ins-prior-auth": 10,             # 20
+    "golive-mock-calls": 10,          # 16
 }
 # Added Nov 2026 so every test can ask 10 questions (9 correct = 90%) and still change on a retake.
 # Appended after the bank questions so existing question numbers don't move.
@@ -694,5 +701,5 @@ PROGRAMS = [   # level 1 for everyone; level 2 matches the client's EHR; level 3
          courses=["clin-soap-notes", "clin-med-rec", "clin-refills"]),
     dict(slug="golive", title="Go-Live Certification", kind="certification", level=None, order=8,
          description="The final gate before live production: HIPAA exam at 90% or higher, a graded mock-call audit, and shadowing plus reverse-shadowing.",
-         courses=["hipaa-privacy-security", "golive-mock-call-audit", "golive-shadowing"]),
+         courses=["hipaa-privacy-security", "golive-mock-calls", "golive-mock-call-audit", "golive-shadowing"]),
 ]
